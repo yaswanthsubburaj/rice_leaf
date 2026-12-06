@@ -23,7 +23,7 @@ The notebook was run with a dataset containing **119 images**:
 | Leaf smut | 39 |
 | **Total** | **119** |
 
-The original ZIP contained 39 Leaf Smut images, rather than the expected 40. The dataset is not included in this repository; obtain the dataset separately and make it available when running the notebook.
+The original ZIP contained 39 Leaf Smut images, rather than the expected 40. 
 
 ### Data preparation
 
@@ -71,14 +71,12 @@ MobileNetV2 achieved the strongest test performance in this experiment and was s
 └── requirements.txt
 ```
 
-Place the notebook in the repository using the filename shown above, or update the filename in this section to match your uploaded notebook.
-
 ## Getting started
 
 ### 1. Clone the repository
 
 ```bash
-git clone <your-repository-url>
+git clone <this-repository-url>
 cd <your-repository-folder>
 ```
 
@@ -106,12 +104,53 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### 4. Add the dataset
+## 4. Dataset & Sample Predictions
 
-The notebook currently uses Google Colab's `files.upload()` workflow to upload a ZIP file and later uses Colab download utilities for the saved model. The dataset itself is not included in this repository.
+The dataset and sample prediction images are hosted on Google Drive because of their file size.
 
-- **Google Colab:** Open the notebook in Colab and upload the dataset ZIP when prompted.
-- **Local Jupyter:** Replace the `google.colab` upload/download cells with local file paths, then point the extraction code to your dataset ZIP. Keep the extracted class folders in the structure expected by the notebook.
+📂 **[Download Dataset & Sample Predictions](https://drive.google.com/drive/folders/1W9q2M-s4xj5OwSjGtGZ5w4tupQcpuDvN?usp=drive_link)**
+
+The Google Drive folder contains:
+
+### 1. Dataset
+- Rice Leaf Disease dataset (ZIP format).
+- Three disease categories:
+  - Bacterial Leaf Blight
+  - Brown Spot
+  - Leaf Smut
+
+### 2. Sample Predictions
+
+The folder also contains sample prediction images for all three disease categories:
+
+- Bacterial Leaf Blight
+- Brown Spot
+- Leaf Smut
+
+These images demonstrate the classification results produced by the trained MobileNetV2 model.
+
+**Note:** Download and extract the dataset before running the Jupyter Notebook.)**
+
+The Google Drive folder contains:
+
+### 1. Dataset
+- Rice Leaf Disease dataset (ZIP format).
+- Three disease categories:
+  - Bacterial Leaf Blight
+  - Brown Spot
+  - Leaf Smut
+
+### 2. Sample Predictions
+
+The folder also contains sample prediction images for all three disease categories:
+
+- Bacterial Leaf Blight
+- Brown Spot
+- Leaf Smut
+
+These images demonstrate the classification results produced by the trained MobileNetV2 model.
+
+**Note:** Download and extract the dataset before running the Jupyter Notebook.
 
 ### 5. Run the notebook
 
@@ -146,12 +185,4 @@ The notebook includes a `predict_images()` function for predicting disease class
 - The notebook sets random seeds, but deep-learning results may still vary depending on the environment and execution.
 - The notebook's sample prediction paths use Google Colab-style `/content/` paths and must be changed when running locally.
 - The notebook uses Google Colab utilities for dataset upload and model download. Those utilities are provided by Colab and are not included in `requirements.txt`.
-- The notebook saves the selected model and label encoder in a `rice_leaf.pkl` file using Joblib. Keep the model artifact separate from the source repository if it is large; consider Git LFS or a model-hosting service if you need to share it.
-
-## Future improvements
-
-- Increase the number and diversity of labelled images.
-- Evaluate on a larger, independent test set.
-- Investigate augmentation strategies suited to the dataset.
-- Tune the model and training parameters.
-- Save and document per-class evaluation results.
+- The notebook saves the selected model and label encoder in a `rice_leaf.pkl` file using Joblib. 
